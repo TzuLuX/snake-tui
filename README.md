@@ -37,6 +37,11 @@ Il gioco vive nel terminale (minimo **14×42** caratteri; più è grande, meglio
 <br><sub>con i <b>bordi aperti</b> (tasto <code>b</code>) si esce da un lato e si rientra dall'altro; il tachimetro in alto mostra la velocità (qui ridotta <b>frenando</b>: freccia opposta alla marcia)</sub>
 </div>
 
+<div align="center">
+<img src="docs/screenshot-binge.png" alt="Modalità binge: decine di frutti sparsi per il prato e diversi bocconi lungo il corpo del serpente" width="85%">
+<br><sub>in <b>modalità binge</b> (tasto <code>g</code>) compare un frutto nuovo a ogni passo, fino a coprire il 5% del campo: si cresce (e si accelera) in fretta</sub>
+</div>
+
 | Pausa | Game over |
 |:--:|:--:|
 | <img src="docs/screenshot-pausa.png" alt="Schermata di pausa: riquadro con lo stato degli aiuti e serpente con gli occhi chiusi" width="95%"> | <img src="docs/screenshot-gameover.png" alt="Game over: serpente contro il muro con gli occhi a X e punteggio finale" width="95%"> |
@@ -67,21 +72,23 @@ Serve solo **Python 3** e un terminale che sappia mostrare Unicode (Linux, macOS
 | freccia opposta alla marcia | **frena**: tenendola premuta il serpente rallenta sempre di più |
 | `m` | aiuto: **mirino laser** on/off, una linea mostra la traiettoria fino al muro |
 | `b` | aiuto: **bordi aperti** on/off, si esce da un lato e si rientra da quello opposto |
-| `spazio` | pausa / riprendi (il riquadro di pausa mostra quali aiuti sono attivi) |
+| `g` | **modalità binge** on/off: un frutto nuovo a ogni passo, invece di uno alla volta |
+| `spazio` | pausa / riprendi (il riquadro di pausa mostra aiuti e binge attivi) |
 | `r` | nuovo gioco (dopo game over o vittoria) |
 | `q` | esci |
 
 ## 📜 Regole
 
-- Ogni frutto mangiato (mela, arancia, prugna: si alternano) vale **+1 punto** e fa crescere il serpente: il boccone lampeggia e poi resta visibile, fermo dove è stato mangiato, finché la coda non lo raggiunge: è lì che il serpente si allunga.
+- Ogni frutto mangiato (mela, arancia o prugna) vale **+1 punto** e fa crescere il serpente: il boccone lampeggia e poi resta visibile, fermo dove è stato mangiato, finché la coda non lo raggiunge: è lì che il serpente si allunga.
 - A ogni frutto il gioco **accelera**: da 130 ms per passo fino a 55 ms (il massimo).
 - **Frenare**: ogni pressione della freccia opposta alla marcia rallenta di 5 ms (fino a 250 ms per passo); tenendola premuta si frena progressivamente, ma il serpente non si ferma mai e non fa inversione. La frenata resta: il serpente torna veloce solo mangiando, frutto dopo frutto.
 - Muri e proprio corpo = **game over**.
 - **Aiuti per chi inizia**, tutti spenti all'avvio e attivabili in qualsiasi momento (anche in pausa):
   - **mirino laser** (`m`): la traiettoria diventa più accesa quando punta dritta sul frutto;
   - **bordi aperti** (`b`): i muri diventano tratteggiati e si possono attraversare; resta solo il proprio corpo da evitare;
+- **Modalità binge** (`g`), spenta all'avvio e attivabile in qualsiasi momento: invece di un frutto alla volta ne compare uno nuovo a ogni passo, finché i frutti in campo non arrivano al 5% delle celle; mangiandoli se ne liberano altri. Spegnendola, i frutti rimasti restano lì e si torna a uno alla volta quando li hai mangiati tutti.
 - Riempi l'intero campo e vinci — in teoria. 😄
-- Il record della sessione è sempre in alto a destra. Ridimensionando il terminale la partita va in pausa e prosegue con punti, velocità e aiuti intatti; se il campo si stringe e il serpente non ci sta più, viene ricentrato (e, se è troppo lungo, perde la parte di coda in eccesso).
+- Il record della sessione è sempre in alto a destra. Ridimensionando il terminale la partita va in pausa e prosegue con punti, velocità, aiuti e binge intatti; se il campo si stringe e il serpente non ci sta più, viene ricentrato (e, se è troppo lungo, perde la parte di coda in eccesso).
 
 ## 🧠 Come è fatto
 
@@ -102,6 +109,7 @@ Un solo file, due mondi separati:
 | `SPEEDUP_MS` | 4 | accelerazione per ogni cibo |
 | `BRAKE_MS` | 5 | rallentamento per ogni pressione della freccia opposta alla marcia |
 | `MAX_DELAY_MS` | 250 | velocità minima raggiungibile frenando |
+| `BINGE_PCT` | 5 | modalità binge: frutti in campo al massimo (% delle celle) |
 | `MIN_H × MIN_W` | 10 × 20 | campo minimo giocabile (in celle) |
 
 ### 🎨 La grafica

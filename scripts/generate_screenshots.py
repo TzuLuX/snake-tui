@@ -16,6 +16,7 @@ Dipendenza: Pillow (solo per generare le immagini, non serve al gioco).
 """
 
 import os
+import random
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -201,14 +202,14 @@ def game_playing():
                + [(11, c) for c in range(17, 9, -1)])  # fila 11: verso sinistra (coda)
     g.direction = g.pending = snake.RIGHT
     g.score = len(g.snake) - 3
-    g.food = (13, 25)
+    g.foods = {(13, 25)}
     return g
 
 
 def game_aiming():
     """Come game_playing, ma col frutto sulla traiettoria (per il mirino)."""
     g = game_playing()
-    g.food = (5, 27)
+    g.foods = {(5, 27)}
     return g
 
 
@@ -223,7 +224,17 @@ def game_wrapping():
     g.direction = g.pending = snake.RIGHT
     g.score = len(g.snake) - 3
     g.delay_ms = 160                                   # frenato
-    g.food = (14, 9)
+    g.foods = {(14, 9)}
+    return g
+
+
+def game_binge():
+    """Modalità binge: campo al tetto di frutti (il 5% delle celle)."""
+    g = game_playing()
+    g.binge = True
+    free = [(r, c) for r in range(g.h) for c in range(g.w)
+            if (r, c) not in g.snake and r != 5]        # niente sulla traiettoria
+    g.foods = set(random.Random(7).sample(free, g.h * g.w * snake.BINGE_PCT // 100))
     return g
 
 
@@ -235,7 +246,7 @@ def game_gameover():
                + [(r, 5) for r in range(8, 13)])
     g.direction = g.pending = snake.UP
     g.score = len(g.snake) - 3
-    g.food = (12, 22)
+    g.foods = {(12, 22)}
     return g
 
 
@@ -248,7 +259,7 @@ def game_won():
         path.extend((r, c) for c in cols)
     g.snake = list(reversed(path))          # testa per prima
     g.score = len(g.snake) - 3
-    g.food = None
+    g.foods = set()
     return g
 
 
@@ -260,6 +271,7 @@ def main():
         ("screenshot-mirino.png", "playing", game_aiming(), 41, (1, 24), {"mirino"}),
         ("screenshot-bordi.png", "playing", game_wrapping(), 41, (10,),
          {"mirino", "bordi"}),
+        ("screenshot-binge.png", "playing", game_binge(), 41, (1, 6, 17), {"binge"}),
         ("screenshot-pausa.png", "paused", game_playing(), 41, (17,), {"bordi"}),
         ("screenshot-gameover.png", "gameover", game_gameover(), 36, (), ()),
         ("screenshot-vittoria.png", "won", game_won(), 197, (), ()),

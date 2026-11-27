@@ -10,6 +10,8 @@ Controlli:
                     marcia scatta in avanti; la direzione opposta frena)
     m             : mirino laser on/off (mostra dove stai andando)
     b             : bordi aperti on/off (si esce da un lato, si rientra dall'altro)
+    g             : modalità binge on/off (un frutto nuovo a ogni passo, fino
+                    al 5% del campo)
     spazio        : pausa / riprendi (e stato degli aiuti)
     r             : nuovo gioco (dopo lo scontro)
     q             : esci
@@ -32,6 +34,7 @@ SPEEDUP_MS = 4               # accelerazione per cibo mangiato
 BRAKE_MS = 5                 # rallentamento per ogni pressione (o ripetizione)
                              # della freccia opposta alla marcia
 MAX_DELAY_MS = 250           # velocità minima (frenando)
+BINGE_PCT = 5                # modalità binge: frutti in campo al massimo (% celle)
 
 UP, DOWN, LEFT, RIGHT = (-1, 0), (1, 0), (0, -1), (0, 1)
 KEYMAP = {
@@ -40,9 +43,10 @@ KEYMAP = {
     curses.KEY_LEFT: LEFT, ord('a'): LEFT, ord('A'): LEFT,
     curses.KEY_RIGHT: RIGHT, ord('d'): RIGHT, ord('D'): RIGHT,
 }
-# aiuti per chi inizia: tasto -> (nome, etichetta nel riquadro di pausa)
+# aiuti per chi inizia e modalità binge: tasto -> (nome, etichetta in pausa)
 ASSISTS = {ord('m'): ('mirino', 'mirino laser'),
-           ord('b'): ('bordi', 'bordi aperti')}
+           ord('b'): ('bordi', 'bordi aperti'),
+           ord('g'): ('binge', 'modalità binge')}
 
 
 def toward(a, b):
@@ -59,6 +63,7 @@ class Game:
 
     def __init__(self, h, w):
         self.wrap = False            # bordi aperti: si rientra dal lato opposto
+        self.binge = False           # binge: un frutto nuovo a ogni passo
         self.reset(h, w)
 
     def reset(self, h, w):
@@ -69,7 +74,8 @@ class Game:
         self.pending = RIGHT
         self.score = 0
         self.delay_ms = START_DELAY_MS
-        self.food = self._spawn_food()
+        self.foods = set()
+        self._add_food()
 
     def resize(self, h, w):
         """Nuove dimensioni del campo, stessa partita (punti, velocità, bordi).
@@ -94,15 +100,18 @@ class Game:
         dr, dc = shift(rmin, rmax, h), shift(cmin, cmax, w)
         self.h, self.w = h, w
         self.snake = [(r + dr, c + dc) for r, c in cells]
-        if (self.food is None or self.food in self.snake
-                or self.food[0] >= h or self.food[1] >= w):
-            self.food = self._spawn_food()
+        self.foods = {(r, c) for r, c in self.foods
+                      if r < h and c < w and (r, c) not in self.snake}
+        if not self.foods:
+            self._add_food()
 
-    def _spawn_food(self):
-        occupied = set(self.snake)
+    def _add_food(self):
+        """Un frutto in una cella libera a caso (se ne resta una)."""
+        taken = set(self.snake) | self.foods
         free = [(r, c) for r in range(self.h) for c in range(self.w)
-                if (r, c) not in occupied]
-        return random.choice(free) if free else None
+                if (r, c) not in taken]
+        if free:
+            self.foods.add(random.choice(free))
 
     def set_direction(self, d):
         # proibito il giro a U (180°)
@@ -120,17 +129,23 @@ class Game:
         nh = (head[0] + self.direction[0], head[1] + self.direction[1])
         if self.wrap:
             nh = (nh[0] % self.h, nh[1] % self.w)
-        eating = self.food is not None and nh == self.food
+        eating = nh in self.foods
         body = self.snake if eating else self.snake[:-1]
         if not (0 <= nh[0] < self.h and 0 <= nh[1] < self.w) or nh in body:
             return 'dead'
         self.snake = [nh] + body
         if eating:
+            self.foods.remove(nh)
             self.score += 1
             self.delay_ms = max(MIN_DELAY_MS, self.delay_ms - SPEEDUP_MS)
-            self.food = self._spawn_food()
-            return 'won' if self.food is None else 'ate'
-        return 'ok'
+            if len(self.snake) == self.h * self.w:
+                return 'won'
+        # un frutto alla volta; in binge uno nuovo a ogni passo, fino al tetto
+        # (spegnendo il binge restano quelli in campo, finché non li mangi)
+        if not self.foods or (self.binge and len(self.foods)
+                              < max(1, self.h * self.w * BINGE_PCT // 100)):
+            self._add_food()
+        return 'ate' if eating else 'ok'
 
 
 # ------------------------------------------------------------- grafica ---
@@ -142,7 +157,7 @@ WALL, PORTAL = 239, 238     # muro pieno / bordo aperto (tratteggiato)
 HEAD, EYE = 191, 232
 BODY = [(46, 40), (40, 34), (34, 28), (28, 22)]
 #        (luce, ombra) dalla testa verso la coda
-FRUITS = (196, 208, 134)     # mela, arancia, prugna (cambia a ogni frutto)
+FRUITS = (196, 208, 134)     # mela, arancia, prugna (dipende dalla cella)
 LEAF = 70
 TEXT, DIM, ACCENT, ALERT, PANEL = 252, 244, 113, 203, 236
 LASER, LASER_HIT = 52, 131    # mirino: normale / con il frutto sotto tiro
@@ -331,14 +346,13 @@ def render(stdscr, game, state, best, pen, glow=(), assists=()):
             elif not (0 <= r < ph and 0 <= c < pw):
                 break
             ray.append((r, c))
-        beam = LASER_HIT if game.food in ray else LASER
+        beam = LASER_HIT if game.foods.intersection(ray) else LASER
         for r, c in ray:
             cell(r, c, '━━' if dr == 0 else '▕▏', beam, ARENA_BG[(r + c) % 2])
 
-    # frutto: polpa a cupola + foglia verde in alto a destra
-    if game.food:
-        fr, fc = game.food
-        fruit = FRUITS[game.score % len(FRUITS)]
+    # frutti: polpa a cupola + foglia verde in alto a destra
+    for fr, fc in game.foods:
+        fruit = FRUITS[(fr + fc) % len(FRUITS)]
         put(2 + fr, 1 + 2 * fc, '▟', pen(fruit, ARENA_BG[(fr + fc) % 2]))
         put(2 + fr, 2 + 2 * fc, '▙', pen(fruit, LEAF))
 
@@ -375,7 +389,7 @@ def render(stdscr, game, state, best, pen, glow=(), assists=()):
     # piè di pagina: richiamo comandi (in partita), versione a destra
     footer = ''
     if state == 'playing':
-        for footer in ("WASD/frecce · indietro frena · m mirino · b bordi · spazio pausa · q esci",
+        for footer in ("WASD/frecce · indietro frena · m mirino · b bordi · g binge · spazio pausa · q esci",
                        "WASD/frecce · spazio pausa e aiuti · q esci",
                        "frecce · spazio pausa e aiuti · q esci"):   # entra sempre: ≤ 2 * MIN_W
             if len(footer) <= 2 * pw:
@@ -397,7 +411,7 @@ def main(stdscr):
     state = 'playing'
     game = None
     best = 0
-    assists = set()          # aiuti attivi: 'mirino', 'bordi'
+    assists = set()          # attivi: 'mirino', 'bordi', 'binge'
     glow = []                # età dei bocconi in viaggio (vedi snake_cells)
     next_tick = 0.0          # istante (time.monotonic) del prossimo passo
 
@@ -444,6 +458,7 @@ def main(stdscr):
         if toggle:
             assists ^= {toggle[0]}
             game.wrap = 'bordi' in assists
+            game.binge = 'binge' in assists
 
         if state == 'playing':
             stepped = False
