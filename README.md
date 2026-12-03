@@ -89,6 +89,7 @@ Serve solo **Python 3** e un terminale che sappia mostrare Unicode (Linux, macOS
 - **Modalità binge** (`g`), spenta all'avvio e attivabile in qualsiasi momento: invece di un frutto alla volta ne compare uno nuovo a ogni passo, finché i frutti in campo non arrivano al 5% delle celle; mangiandoli se ne liberano altri. Spegnendola, i frutti rimasti restano lì e si torna a uno alla volta quando li hai mangiati tutti.
 - Riempi l'intero campo e vinci — in teoria. 😄
 - Il record della sessione è sempre in alto a destra. Ridimensionando il terminale la partita va in pausa e prosegue con punti, velocità, aiuti e binge intatti; se il campo si stringe e il serpente non ci sta più, viene ricentrato (e, se è troppo lungo, perde la parte di coda in eccesso).
+- 🥚 C'è un **uovo di Pasqua**: in pausa, prova il codice più famoso della storia dei videogiochi (solo le frecce, niente B e A).
 
 ## 🧠 Come è fatto
 
@@ -98,7 +99,8 @@ Un solo file, due mondi separati:
 |:--|:--|
 | `Game` | logica pura (mosse, cibo, punteggio, collisioni) — **senza curses**, facile da testare in headless |
 | `snake_cells()` | sceglie i glifi di ogni segmento: testa con occhi, corpo ombreggiato, coda affusolata |
-| `render()` / `main()` | interfaccia TUI: muri, prato, frutti, riquadri di pausa / game over / vittoria |
+| `render()` / `top_view()` / `main()` | interfaccia TUI: muri, prato, frutti, riquadri di pausa / game over / vittoria |
+| `pov()` / `Eye` | 🥚 l'uovo di Pasqua (meglio scoprirlo giocando che leggendolo qui) |
 | `make_pen()` | colori xterm-256 → coppie curses, allocate al volo (con ripiego a 8 colori e monocromatico) |
 | costanti in testa al file | il "tuning" del gioco (`START_DELAY_MS`, `MIN_DELAY_MS`, `SPEEDUP_MS`, …) e la palette (`BODY`, `HEAD`, `FRUITS`, `ARENA_BG`, …) |
 

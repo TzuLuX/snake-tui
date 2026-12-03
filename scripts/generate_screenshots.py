@@ -117,11 +117,11 @@ class FakePen:
         return (bg, fg) if attr & curses.A_REVERSE else (fg, bg)
 
 
-def capture(state, game, best=0, glow=(), assists=()):
+def capture(state, game, best=0, eye=None):
     """Rende lo stato usando la funzione render() vera del gioco."""
     scr = FakeScreen(game.h + 4, 2 * game.w + 2)
     pen = FakePen()
-    snake.render(scr, game, state, best, pen, glow, assists)
+    snake.render(scr, game, state, best, pen, eye)
     return scr, pen
 
 
@@ -216,7 +216,6 @@ def game_aiming():
 def game_wrapping():
     """Bordi aperti: il serpente è uscito a destra ed è rientrato da sinistra."""
     g = snake.Game(18, 30)
-    g.wrap = True
     g.snake = ([(14, c) for c in range(3, -1, -1)]     # testa a col 3, verso destra
                + [(14, c) for c in range(29, 21, -1)]  # ... rientrato da destra
                + [(r, 22) for r in range(13, 1, -1)]   # colonna 22 verso l'alto
@@ -231,7 +230,6 @@ def game_wrapping():
 def game_binge():
     """Modalità binge: campo al tetto di frutti (il 5% delle celle)."""
     g = game_playing()
-    g.binge = True
     free = [(r, c) for r in range(g.h) for c in range(g.w)
             if (r, c) not in g.snake and r != 5]        # niente sulla traiettoria
     g.foods = set(random.Random(7).sample(free, g.h * g.w * snake.BINGE_PCT // 100))
@@ -265,22 +263,20 @@ def game_won():
 
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
-    playing = game_playing()
     jobs = [  # file, stato, partita, record, bocconi, aiuti
-        ("screenshot-gioco.png", "playing", playing, 41, (17,), ()),
-        ("screenshot-mirino.png", "playing", game_aiming(), 41, (1, 24), {"mirino"}),
-        ("screenshot-bordi.png", "playing", game_wrapping(), 41, (10,),
+        ("screenshot-gioco.png", "playing", game_playing(), 41, [17], set()),
+        ("screenshot-mirino.png", "playing", game_aiming(), 41, [1, 24], {"mirino"}),
+        ("screenshot-bordi.png", "playing", game_wrapping(), 41, [10],
          {"mirino", "bordi"}),
-        ("screenshot-binge.png", "playing", game_binge(), 41, (1, 6, 17), {"binge"}),
-        ("screenshot-pausa.png", "paused", game_playing(), 41, (17,), {"bordi"}),
-        ("screenshot-gameover.png", "gameover", game_gameover(), 36, (), ()),
-        ("screenshot-vittoria.png", "won", game_won(), 197, (), ()),
+        ("screenshot-binge.png", "playing", game_binge(), 41, [1, 6, 17], {"binge"}),
+        ("screenshot-pausa.png", "paused", game_playing(), 41, [17], {"bordi"}),
+        ("screenshot-gameover.png", "gameover", game_gameover(), 36, [], set()),
+        ("screenshot-vittoria.png", "won", game_won(), 197, [], set()),
     ]
     print("Genero le screenshot in docs/")
     for name, state, g, best, glow, assists in jobs:
-        if "bordi" in assists:
-            g.wrap = True
-        scr, pen = capture(state, g, best, glow, assists)
+        g.glow, g.assists = glow, assists
+        scr, pen = capture(state, g, best)
         draw_terminal(scr, pen, "snake.py - terminale", os.path.join(OUT_DIR, name))
 
 
