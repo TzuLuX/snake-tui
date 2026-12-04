@@ -3,17 +3,17 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# Ambienti virtuali
+# Virtual environments
 venv/
 .venv/
 env/
 
-# Build / distribuzione
+# Build / distribution
 build/
 dist/
 *.egg-info/
 
-# Test e copertura
+# Tests and coverage
 .pytest_cache/
 .mypy_cache/
 .coverage

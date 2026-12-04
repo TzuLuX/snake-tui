@@ -2,147 +2,147 @@
 
 # 🐍 snake-tui
 
-**Il classico serpente nel tuo terminale** — puro Python 3 con `curses`, zero dipendenze da installare.
+**The classic snake, right in your terminal** — pure Python 3 with `curses`, zero dependencies to install.
 
-![Versione](https://img.shields.io/badge/versione-1.3.0-orange)
+![Version](https://img.shields.io/badge/version-1.3.0-orange)
 ![Python](https://img.shields.io/badge/Python-3.8%2B-4b8bbe?logo=python&logoColor=white)
-![Dipendenze](https://img.shields.io/badge/dipendenze-nessuna-brightgreen)
-![Piattaforme](https://img.shields.io/badge/piattaforme-Linux%20%C2%B7%20macOS%20%C2%B7%20WSL-8a2be2)
+![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
+![Platforms](https://img.shields.io/badge/platforms-Linux%20%C2%B7%20macOS%20%C2%B7%20WSL-8a2be2)
 
 </div>
 
 ---
 
-## 📸 Anteprima
+## 📸 Preview
 
 <div align="center">
-<a href="https://www.youtube.com/watch?v=kU8kt3JrYOM" title="Guarda il video su YouTube"><img src="docs/video-copertina.jpg" alt="Guarda il video su YouTube: un bot gioca a snake-tui fino a riempire tutto il campo" width="85%"></a>
-<p><a href="https://www.youtube.com/watch?v=kU8kt3JrYOM"><img src="https://img.shields.io/badge/YouTube-guarda%20il%20video%20(1%20min)-FF0000?logo=youtube&logoColor=white" alt="Guarda il video su YouTube"></a>
-<br><sub>un minuto di partita giocata da un bot, a velocità ×6, fino a riempire tutto il campo</sub></p>
+<a href="https://www.youtube.com/watch?v=kU8kt3JrYOM" title="Watch the video on YouTube"><img src="docs/video-cover.jpg" alt="Watch the video on YouTube: a bot plays snake-tui until it fills the whole board" width="85%"></a>
+<p><a href="https://www.youtube.com/watch?v=kU8kt3JrYOM"><img src="https://img.shields.io/badge/YouTube-watch%20the%20video%20(1%20min)-FF0000?logo=youtube&logoColor=white" alt="Watch the video on YouTube"></a>
+<br><sub>one minute of a game played by a bot, at ×6 speed, until the whole board is full</sub></p>
 </div>
 
-Il gioco vive nel terminale (minimo **14×42** caratteri; più è grande, meglio si gioca). Ecco come appare in ogni stato:
+The game lives in your terminal (at least **14×42** characters; the bigger, the better). Here is how it looks in every state:
 
 <div align="center">
-<img src="docs/screenshot-gioco.png" alt="Snake in partita: serpente verde ombreggiato con testa e coda affusolata, mela rossa su prato a scacchiera" width="85%">
-</div>
-
-<div align="center">
-<img src="docs/screenshot-mirino.png" alt="Mirino laser: linea rossa tenue dalla testa al muro che si accende sul frutto; i bocconi mangiati risaltano lungo il corpo" width="85%">
-<br><sub>con il <b>mirino laser</b> (tasto <code>m</code>): la linea si accende quando il frutto è sotto tiro; ogni boccone mangiato resta visibile finché non arriva alla coda</sub>
+<img src="docs/screenshot-game.png" alt="Snake in play: shaded green snake with a head and a tapered tail, red apple on a checkerboard lawn" width="85%">
 </div>
 
 <div align="center">
-<img src="docs/screenshot-bordi.png" alt="Bordi aperti: muri tratteggiati, il serpente esce a destra e rientra da sinistra; il tachimetro in alto segna una velocità ridotta da una frenata" width="85%">
-<br><sub>con i <b>bordi aperti</b> (tasto <code>b</code>) si esce da un lato e si rientra dall'altro; il tachimetro in alto mostra la velocità (qui ridotta <b>frenando</b>: freccia opposta alla marcia)</sub>
+<img src="docs/screenshot-laser.png" alt="Laser sight: a faint red line from the head to the wall that lights up on the fruit; eaten bites stand out along the body" width="85%">
+<br><sub>with the <b>laser sight</b> (key <code>l</code>): the line lights up when the fruit is in its sights; every bite you eat stays visible until it reaches the tail</sub>
 </div>
 
 <div align="center">
-<img src="docs/screenshot-binge.png" alt="Modalità binge: decine di frutti sparsi per il prato e diversi bocconi lungo il corpo del serpente" width="85%">
-<br><sub>in <b>modalità binge</b> (tasto <code>g</code>) compare un frutto nuovo a ogni passo, fino a coprire il 5% del campo: si cresce (e si accelera) in fretta</sub>
+<img src="docs/screenshot-borders.png" alt="Open borders: dashed walls, the snake goes out on the right and comes back on the left; the speedometer at the top shows a speed lowered by braking" width="85%">
+<br><sub>with <b>open borders</b> (key <code>b</code>) you go out on one side and come back on the other; the speedometer at the top shows the speed (lowered here by <b>braking</b>: the arrow opposite to your heading)</sub>
 </div>
 
-| Pausa | Game over |
+<div align="center">
+<img src="docs/screenshot-binge.png" alt="Binge mode: dozens of fruits scattered on the lawn and several bites along the snake's body" width="85%">
+<br><sub>in <b>binge mode</b> (key <code>g</code>) a new fruit appears at every step, until they cover 5% of the board: you grow (and speed up) fast</sub>
+</div>
+
+| Paused | Game over |
 |:--:|:--:|
-| <img src="docs/screenshot-pausa.png" alt="Schermata di pausa: riquadro con lo stato degli aiuti e serpente con gli occhi chiusi" width="95%"> | <img src="docs/screenshot-gameover.png" alt="Game over: serpente contro il muro con gli occhi a X e punteggio finale" width="95%"> |
+| <img src="docs/screenshot-paused.png" alt="Pause screen: a box with the assist status and the snake with its eyes closed" width="95%"> | <img src="docs/screenshot-gameover.png" alt="Game over: the snake against the wall with X eyes and the final score" width="95%"> |
 
 <div align="center">
-<img src="docs/screenshot-vittoria.png" alt="Vittoria: campo completamente pieno di serpente verde" width="45%">
-<br><sub>e se riempi proprio tutto il campo… 🏆</sub>
+<img src="docs/screenshot-won.png" alt="Win: the board completely filled with green snake" width="45%">
+<br><sub>and if you fill up the whole board… 🏆</sub>
 </div>
 
-> Le immagini non sono "foto": sono generate dalla *vera* funzione `render()` del gioco — [vedi come](#-screenshot-come-sono-fatte).
+> These images are not "photos": they are generated by the game's *real* `render()` function — [see how](#-how-the-screenshots-are-made).
 
-## 🚀 Come iniziare
+## 🚀 Getting started
 
-Niente da installare, niente venv: il gioco è un solo file, `snake.py`. Scaricalo dall'[ultima release](https://github.com/TzuLuX/snake-tui/releases/latest) e lancialo:
+Nothing to install, no venv: the game is a single file, `snake.py`. Download it from the [latest release](https://github.com/TzuLuX/snake-tui/releases/latest) and run it:
 
 ```bash
 curl -LO https://github.com/TzuLuX/snake-tui/releases/latest/download/snake.py
 python3 snake.py
 ```
 
-Serve solo **Python 3** e un terminale che sappia mostrare Unicode (Linux, macOS o WSL). Dà il meglio con **256 colori** (praticamente tutti i terminali moderni: kitty, GNOME Terminal, iTerm2, Windows Terminal…); con 8 colori o in bianco e nero resta giocabile.
+All you need is **Python 3** and a terminal that can display Unicode (Linux, macOS or WSL). It looks its best with **256 colors** (virtually every modern terminal: kitty, GNOME Terminal, iTerm2, Windows Terminal…); with 8 colors or in black and white it is still playable.
 
-## 🎮 Controlli
+## 🎮 Controls
 
-| Tasto | Azione |
+| Key | Action |
 |:--:|:--|
-| `↑` `↓` `←` `→` oppure `W A S D` | muovi il serpente; tenendo premuta la direzione di marcia scatta in avanti |
-| freccia opposta alla marcia | **frena**: tenendola premuta il serpente rallenta sempre di più |
-| `m` | aiuto: **mirino laser** on/off, una linea mostra la traiettoria fino al muro |
-| `b` | aiuto: **bordi aperti** on/off, si esce da un lato e si rientra da quello opposto |
-| `g` | **modalità binge** on/off: un frutto nuovo a ogni passo, invece di uno alla volta |
-| `spazio` | pausa / riprendi (il riquadro di pausa mostra aiuti e binge attivi) |
-| `r` | nuovo gioco (dopo game over o vittoria) |
-| `q` | esci |
+| `↑` `↓` `←` `→` or `W A S D` | steer the snake; hold the current direction to dash forward |
+| arrow opposite to your heading | **brake**: hold it and the snake keeps slowing down |
+| `l` | assist: **laser sight** on/off, a line shows your path up to the wall |
+| `b` | assist: **open borders** on/off, go out on one side and come back on the opposite one |
+| `g` | **binge mode** on/off: a new fruit at every step, instead of one at a time |
+| `space` | pause / resume (the pause box shows which assists and modes are on) |
+| `r` | new game (after a game over or a win) |
+| `q` | quit |
 
-## 📜 Regole
+## 📜 Rules
 
-- Ogni frutto mangiato (mela, arancia o prugna) vale **+1 punto** e fa crescere il serpente: il boccone lampeggia e poi resta visibile, fermo dove è stato mangiato, finché la coda non lo raggiunge: è lì che il serpente si allunga.
-- A ogni frutto il gioco **accelera**: da 130 ms per passo fino a 55 ms (il massimo).
-- **Frenare**: ogni pressione della freccia opposta alla marcia rallenta di 5 ms (fino a 250 ms per passo); tenendola premuta si frena progressivamente, ma il serpente non si ferma mai e non fa inversione. La frenata resta: il serpente torna veloce solo mangiando, frutto dopo frutto.
-- Muri e proprio corpo = **game over**.
-- **Aiuti per chi inizia**, tutti spenti all'avvio e attivabili in qualsiasi momento (anche in pausa):
-  - **mirino laser** (`m`): la traiettoria diventa più accesa quando punta dritta sul frutto;
-  - **bordi aperti** (`b`): i muri diventano tratteggiati e si possono attraversare; resta solo il proprio corpo da evitare;
-- **Modalità binge** (`g`), spenta all'avvio e attivabile in qualsiasi momento: invece di un frutto alla volta ne compare uno nuovo a ogni passo, finché i frutti in campo non arrivano al 5% delle celle; mangiandoli se ne liberano altri. Spegnendola, i frutti rimasti restano lì e si torna a uno alla volta quando li hai mangiati tutti.
-- Riempi l'intero campo e vinci — in teoria. 😄
-- Il record della sessione è sempre in alto a destra. Ridimensionando il terminale la partita va in pausa e prosegue con punti, velocità, aiuti e binge intatti; se il campo si stringe e il serpente non ci sta più, viene ricentrato (e, se è troppo lungo, perde la parte di coda in eccesso).
-- 🥚 C'è un **uovo di Pasqua**: in pausa, prova il codice più famoso della storia dei videogiochi (solo le frecce, niente B e A).
+- Every fruit you eat (apple, orange or plum) is worth **+1 point** and makes the snake grow: the bite flashes and then stays visible, right where it was eaten, until the tail reaches it: that is where the snake gets longer.
+- With every fruit the game **speeds up**: from 130 ms per step down to 55 ms (the top speed).
+- **Braking**: every press of the arrow opposite to your heading slows you down by 5 ms (down to 250 ms per step); holding it brakes harder and harder, but the snake never stops and never turns back. Braking sticks: the snake only gets fast again by eating, one fruit after another.
+- Walls and your own body = **game over**.
+- **Assists for beginners**, all off at startup and toggleable at any time (even while paused):
+  - **laser sight** (`l`): the path gets brighter when it points straight at a fruit;
+  - **open borders** (`b`): the walls turn dashed and can be crossed; only your own body is left to avoid.
+- **Binge mode** (`g`), off at startup and toggleable at any time: instead of one fruit at a time, a new one appears at every step, until the fruits on the board reach 5% of the cells; eating them makes room for more. Turn it off and the remaining fruits stay put; you are back to one at a time once you have eaten them all.
+- Fill the entire board and you win — in theory. 😄
+- The session best is always at the top right. Resizing the terminal pauses the game, which then carries on with score, speed, assists and binge mode intact; if the board shrinks and the snake no longer fits, it is re-centered (and, if it is too long, it loses the extra part of its tail).
+- 🥚 There's an **easter egg**: while paused, try the most famous code in video game history (arrows only, no B and A).
 
-## 🧠 Come è fatto
+## 🧠 How it's built
 
-Un solo file, due mondi separati:
+A single file, two separate worlds:
 
-| Pezzo | Ruolo |
+| Piece | Role |
 |:--|:--|
-| `Game` | logica pura (mosse, cibo, punteggio, collisioni) — **senza curses**, facile da testare in headless |
-| `snake_cells()` | sceglie i glifi di ogni segmento: testa con occhi, corpo ombreggiato, coda affusolata |
-| `render()` / `top_view()` / `main()` | interfaccia TUI: muri, prato, frutti, riquadri di pausa / game over / vittoria |
-| `pov()` / `Eye` | 🥚 l'uovo di Pasqua (meglio scoprirlo giocando che leggendolo qui) |
-| `make_pen()` | colori xterm-256 → coppie curses, allocate al volo (con ripiego a 8 colori e monocromatico) |
-| costanti in testa al file | il "tuning" del gioco (`START_DELAY_MS`, `MIN_DELAY_MS`, `SPEEDUP_MS`, …) e la palette (`BODY`, `HEAD`, `FRUITS`, `ARENA_BG`, …) |
+| `Game` | pure logic (moves, food, score, collisions) — **no curses**, easy to test headless |
+| `snake_cells()` | picks the glyphs for each segment: head with eyes, shaded body, tapered tail |
+| `render()` / `top_view()` / `main()` | the TUI: walls, lawn, fruit, pause / game over / win boxes |
+| `pov()` / `Eye` | 🥚 the easter egg (better discovered by playing than by reading about it here) |
+| `make_pen()` | xterm-256 colors → curses pairs, allocated on the fly (falling back to 8 colors and monochrome) |
+| constants at the top of the file | the game "tuning" (`START_DELAY_MS`, `MIN_DELAY_MS`, `SPEEDUP_MS`, …) and the palette (`BODY`, `HEAD`, `FRUITS`, `ARENA_BG`, …) |
 
-| Costante | Valore | Significato |
+| Constant | Value | Meaning |
 |:--|--:|:--|
-| `START_DELAY_MS` | 130 | passo iniziale (ms) |
-| `MIN_DELAY_MS` | 55 | velocità massima |
-| `SPEEDUP_MS` | 4 | accelerazione per ogni cibo |
-| `BRAKE_MS` | 5 | rallentamento per ogni pressione della freccia opposta alla marcia |
-| `MAX_DELAY_MS` | 250 | velocità minima raggiungibile frenando |
-| `BINGE_PCT` | 5 | modalità binge: frutti in campo al massimo (% delle celle) |
-| `MIN_H × MIN_W` | 10 × 20 | campo minimo giocabile (in celle) |
+| `START_DELAY_MS` | 130 | initial step (ms) |
+| `MIN_DELAY_MS` | 55 | top speed |
+| `SPEEDUP_MS` | 4 | speed-up per fruit |
+| `BRAKE_MS` | 5 | slow-down per press of the arrow opposite to your heading |
+| `MAX_DELAY_MS` | 250 | lowest speed you can reach by braking |
+| `BINGE_PCT` | 5 | binge mode: max fruits on the board (% of cells) |
+| `MIN_H × MIN_W` | 10 × 20 | smallest playable board (in cells) |
 
-### 🎨 La grafica
+### 🎨 The graphics
 
-curses non permette di disegnare glifi propri: i caratteri li disegna il terminale con il suo font. Però Unicode offre già una "tavolozza" ricchissima, e i terminali moderni disegnano **blocchi** (`█ ▀ ▄ ▟ ▕ …`) e **linee** (`─ ━ ╭ …`) da soli, al pixel, senza passare dal font. Il gioco usa solo quelli, più un paio di simboli comuni (`● × ·`):
+curses won't let you draw your own glyphs: characters are drawn by the terminal, with its font. But Unicode already offers a very rich "palette", and modern terminals draw **blocks** (`█ ▀ ▄ ▟ ▕ …`) and **lines** (`─ ━ ╭ …`) by themselves, pixel-perfect, without going through the font. The game uses only those, plus a couple of common symbols (`● × ·`):
 
-- **celle quadrate**: ogni cella del campo è larga 2 caratteri (un carattere è alto circa il doppio della larghezza), così il serpente si muove alla stessa velocità in orizzontale e in verticale;
-- **2 colori per carattere**: con `▀ ▄ ▟ ▙ …` il colore di primo piano e quello di sfondo diventano "pixel" di mezza cella;
-- **corpo a tubo**: metà in luce e metà in ombra (luce dall'alto a sinistra), con una sfumatura dalla testa alla coda; due tratti affiancati restano sempre distinguibili;
-- **testa** gialla con gli occhi rivolti verso la direzione di marcia (`-` in pausa, `×` al game over); **coda** che si assottiglia (mezzo tubo, poi una linea);
-- **mirino laser**: una linea sottile dalla testa al muro, sotto frutto e serpente; **boccone**: un lampo bianco che sfuma in verde chiaro e resta sul corpo finché non lo raggiunge la coda;
-- **tachimetro** a 8 tacche (`▁▂▃▄▅▆▇█`) accanto al titolo; **muri tratteggiati** quando i bordi sono aperti;
-- **frutti** a cupola con la foglia, **prato** a scacchiera, **muri** pieni e riquadri arrotondati per pausa / game over / vittoria.
+- **square cells**: every board cell is 2 characters wide (a character is about twice as tall as it is wide), so the snake moves at the same speed horizontally and vertically;
+- **2 colors per character**: with `▀ ▄ ▟ ▙ …` the foreground and background colors become half-cell "pixels";
+- **tube-shaped body**: half lit and half in shade (light from the top left), with a gradient from head to tail; two stretches side by side always stay distinguishable;
+- yellow **head** with its eyes facing the direction of travel (`-` while paused, `×` at game over); a **tail** that tapers (half a tube, then a line);
+- **laser sight**: a thin line from the head to the wall, beneath fruit and snake; **bite**: a white flash that fades to light green and stays on the body until the tail reaches it;
+- 8-notch **speedometer** (`▁▂▃▄▅▆▇█`) next to the title; **dashed walls** when the borders are open;
+- domed **fruit** with a leaf, checkerboard **lawn**, solid **walls** and rounded boxes for pause / game over / win.
 
-## 📁 Struttura
+## 📁 Structure
 
 ```
 snake-tui/
-├── snake.py                     # il gioco: logica + TUI curses
+├── snake.py                     # the game: logic + curses TUI
 ├── scripts/
-│   └── generate_screenshots.py  # rigenera le immagini del README
-├── docs/                        # screenshot PNG (generate, non foto) e copertina del video
+│   └── generate_screenshots.py  # regenerates the README images
+├── docs/                        # PNG screenshots (generated, not photos), the video and its cover
 ├── .gitignore
 └── README.md
 ```
 
-## 🖼️ Screenshot: come sono fatte
+## 🖼️ How the screenshots are made
 
-Le immagini in `docs/` (copertina del video a parte, che è un fotogramma del video) sono **fedeli al gioco**: `scripts/generate_screenshots.py` fa passare la vera funzione `snake.render()` attraverso uno schermo simulato che cattura ogni carattere e i suoi colori, poi le ridisegna con Pillow dentro una finestra "stile terminale". Blocchi e linee vengono disegnati come rettangoli e archi, proprio come fanno kitty, VTE o Windows Terminal.
+The images in `docs/` (except the video cover, which is a frame of the video) are **faithful to the game**: `scripts/generate_screenshots.py` runs the real `snake.render()` function through a simulated screen that captures every character and its colors, then redraws them with Pillow inside a "terminal-style" window. Blocks and lines are drawn as rectangles and arcs, just like kitty, VTE or Windows Terminal do.
 
-Per rigenerarle (serve solo Pillow):
+To regenerate them (all you need is Pillow):
 
 ```bash
 pip install pillow
@@ -153,6 +153,6 @@ python3 scripts/generate_screenshots.py
 
 <div align="center">
 
-Fatto con 🐍 e `curses` — buon divertimento!
+Made with 🐍 and `curses` — have fun!
 
 </div>
