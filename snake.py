@@ -28,7 +28,7 @@ import math
 import random
 import time
 
-__version__ = "1.3.0"        # keep the README badge in sync
+__version__ = "1.4.0"        # keep the README badge in sync
 
 MIN_H, MIN_W = 10, 20        # smallest playing field (in cells)
 START_DELAY_MS = 130         # initial step (ms)
